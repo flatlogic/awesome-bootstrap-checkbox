@@ -1,218 +1,95 @@
-# 🤘 Awesome Bootstrap Checkbox
+# Awesome Bootstrap Checkbox
 
-[![NPM version](https://img.shields.io/npm/v/awesome-bootstrap-checkbox.svg?style=flat)](https://www.npmjs.com/package/awesome-bootstrap-checkbox)
-[![NPM downloads](https://img.shields.io/npm/dm/awesome-bootstrap-checkbox.svg?style=flat)](https://www.npmjs.com/package/awesome-bootstrap-checkbox)
-[![Dependency Status](https://img.shields.io/david/dev/flatlogic/awesome-bootstrap-checkbox.svg?branch=master&style=flat)](https://www.npmjs.com/package/awesome-bootstrap-checkbox)
-[![Join the chat at https://gitter.im/flatlogic/awesome-bootstrap-checkbox](https://badges.gitter.im/flatlogic/awesome-bootstrap-checkbox.svg)](https://gitter.im/flatlogic/awesome-bootstrap-checkbox?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
+Style native checkboxes and radio buttons with a single stylesheet. Use it with Bootstrap 3, 4 or 5, or drop it into a standalone form. Keyboard controls, form submission and browser validation use the native HTML inputs.
 
-[View Demo](http://flatlogic.github.io/awesome-bootstrap-checkbox/demo/) | [Download](https://github.com/flatlogic/awesome-bootstrap-checkbox.git) | [More templates](https://flatlogic.com/templates) | [Support forum](https://flatlogic.com/forum)
+[Try the playground](https://flatlogic.github.io/awesome-bootstrap-checkbox/demo/) · [Download the stylesheet](https://github.com/flatlogic/awesome-bootstrap-checkbox/releases/download/v3.0.0/awesome-bootstrap-checkbox.css) · [Changelog](changelog.md)
 
-[Font Awesome][] [Bootstrap][] Checkboxes & Radios plugin. Pure CSS way to make inputs look prettier. **No Javascript!**
+[![Interactive checkbox and radio examples with a configurable notification form](https://raw.githubusercontent.com/flatlogic/awesome-bootstrap-checkbox/v3.0.0/.github/preview.jpg)](https://flatlogic.github.io/awesome-bootstrap-checkbox/demo/)
 
-For **[Bootstrap 4 version](https://getbootstrap.com/docs/4.6/getting-started/introduction/)** please checkout [bump-to-bootstrap4][] branch
+## Quick start
 
-For **[Bootstrap 5 version](https://getbootstrap.com/)** please checkout [bump-to-bootstrap5](https://github.com/flatlogic/awesome-bootstrap-checkbox/tree/bump-to-bootstrap5) branch
+Download the stylesheet above and place it after your Bootstrap CSS, if you use Bootstrap.
 
-Check out our React/Vue/Angular/Node.js boilerplates
------------
-[Flatlogic Templates](https://flatlogic.com/templates) - 💥Free and open-source application boilerplates built with Bootstrap 5, React, Vue, Angular, Node.js
+```html
+<link rel="stylesheet" href="./awesome-bootstrap-checkbox.css">
 
-Use
-------------
-
-To install latest version via NPM simply run:
-```shell
-$ npm install awesome-bootstrap-checkbox # for Bootstrap 4 version
-$ npm install awesome-bootstrap-checkbox@0.3.7 # for Bootstrap 3 version
+<div class="abc-checkbox">
+  <input type="checkbox" id="updates" name="updates" checked>
+  <label for="updates">Product updates</label>
+</div>
 ```
 
-There is a separate [README.md][] file for **[Bootstrap 4 version][]**.
+For a bundled application, install the npm package from the GitHub release and import the stylesheet in your entry file.
 
-Then just include **awesome-bootstrap-checkbox.css** somewhere in your HTML, or add the equivalent files to your [Sass](#using-sass) / [Less](#using-less) configuration.
-Next, everything is based on code convention. Here is checkbox markup from Bootstrap site:
+```sh
+npm install https://github.com/flatlogic/awesome-bootstrap-checkbox/releases/download/v3.0.0/awesome-bootstrap-checkbox-3.0.0.tgz
+```
 
-````html
-<form role="form">
-  ...
-  <div class="checkbox">
-    <label>
-      <input type="checkbox"> Check me out
-    </label>
+```js
+import 'awesome-bootstrap-checkbox/awesome-bootstrap-checkbox.css';
+```
+
+## Radios and mixed selections
+
+Give related radios the same `name` and wrap the group in a fieldset. Arrow keys move between choices. Space toggles a focused checkbox.
+
+```html
+<fieldset>
+  <legend>Delivery</legend>
+  <div class="abc-radio">
+    <input type="radio" id="standard" name="delivery" value="standard" checked>
+    <label for="standard">Standard</label>
   </div>
-  ...
-</form>
-````
-
-We have to alter it a bit:
-````html
-<form role="form">
-  ...
-  <div class="checkbox">
-    <input type="checkbox" id="checkbox1">
-    <label for="checkbox1">
-        Check me out
-    </label>
+  <div class="abc-radio">
+    <input type="radio" id="express" name="delivery" value="express">
+    <label for="express">Express</label>
   </div>
-  ...
-</form>
-````
-That's it. It will work. But it **will not** work if you nest input inside label or put label before input.
+</fieldset>
+```
 
-If you want to enable **Opera 12** and earlier support  just add class `styled` to `input` element:
-````html
-...
-<input type="checkbox" id="checkbox1" class="styled">
-...
-````
+Use the native `disabled` attribute to disable a control or an entire fieldset. Set the DOM property `input.indeterminate = true` on a checkbox to show a partial selection. The playground includes a working “All files” example. For an input without visible label text, supply an accessible name with `aria-label` or `aria-labelledby`.
 
-Browser support
------------
-- Firefox (_3.6+_)
-- Chrome  (_14+_)
-- IE      (_9+_)
-- Opera   (_11.6+_)
-- Safari  (_6+_)
+## Appearance
 
-Radios
-------------
+| To get | Add to the wrapper |
+| --- | --- |
+| A round checkbox | `abc-checkbox-circle` |
+| Inline controls | `abc-checkbox-inline` or `abc-radio-inline` |
+| Bootstrap color variants | `abc-checkbox-success`, `abc-radio-danger`, or the corresponding `primary`, `info` and `warning` variants |
 
-It's the same for radios. Markup has to be the following:
-````html
-<form role="form">
-  ...
-  <div class="radio">
-      <input type="radio" name="radio2" id="radio3" value="option1">
-      <label for="radio3">
-          One
-      </label>
-  </div>
-  <div class="radio">
-      <input type="radio" name="radio2" id="radio4" value="option2" checked>
-      <label for="radio4">
-          Two
-      </label>
-  </div>
-  ...
-</form>
-````
+CSS custom properties can be scoped to one form.
 
-Brand Colors and other features
-------------
-
-You may use `checkbox-primary`, `checkbox-danger`, `radio-info`, etc to style checkboxes and radios with brand bootstrap colors.
-
-`checkbox-circle` is for rounded checkboxes.
-
-Inputs without label text:
-
-````html
-<div class="checkbox">
-  <input type="checkbox" class="styled" id="singleCheckbox1" value="option1" aria-label="Single checkbox One">
-  <label></label>
-</div>
-````
-
-Using [Sass][]
-----------
-
-As per example in the `demo` folder, to use Font Awesome you'll have to `@import` the following library parts:
-
-````scss
-@import "../bower_components/bootstrap-sass-official/assets/stylesheets/bootstrap/variables";
-@import "../bower_components/bootstrap-sass-official/assets/stylesheets/bootstrap/mixins";
-
-@import "../bower_components/Font-Awesome/scss/variables";
-
-@import "../awesome-bootstrap-checkbox";
-````
-
-Adjust this to the path where your bootstrap and font-awesome files are located.
-
-Using [Less][]
-----------
-
-Just like the Sass setup, you'll have to `@import` the following library parts:
-
-````less
-@import "../bower_components/bootstrap/less/variables";
-@import "../bower_components/bootstrap/less/mixins";
-
-@import "../awesome-bootstrap-checkbox";
-
-@import "../bower_components/Font-Awesome/less/variables";
-````
-
-Custom icon font
-------------
-
-If you want to use another icon font instead of Font Awesome, such as [Glyphicons][], override the default variables:
-````scss
-$font-family-icon: 'Glyphicons Halflings';
-$check-icon: "\e013";
-
-.checkbox label:after {
-    padding-left: 4px;
-    padding-top: 2px;
-    font-size: 9px;
+```css
+.preferences {
+  --abc-accent: #21644e;
+  --abc-focus: #2456c3;
+  --abc-size: 1.25em;
+  --abc-radius: 0.3em;
 }
-````
+```
 
-or for Less:
-````less
-@font-family-icon: 'Glyphicons Halflings';
-@check-icon: "\e013";
+The default checkmark is drawn in CSS. The controls respect reduced-motion preferences and use system control rendering in forced-colors mode.
 
-// Same styles as the Sass example...
-````
+## Upgrading an existing project
 
-Or for plain CSS, override the `.checkbox` class (and `.styled` class for Opera):
-````css
-input[type="checkbox"].styled:checked + label:after,
-input[type="radio"].styled:checked + label:after,
-.checkbox input[type=checkbox]:checked + label:after {
-    font-family: 'Glyphicons Halflings';
-    content: "\e013";
-}
+- Bootstrap 3 wrappers `.checkbox` and `.radio` and Bootstrap 4/5 wrappers `.abc-checkbox` and `.abc-radio` remain supported. Existing `.form-check-input` and `.form-check-label` classes can stay in place.
+- The CSS, Sass and Less entry filenames are unchanged. Custom themes can continue configuring `$check-icon` and `$font-family-icon` in Sass, or `@check-icon` and `@font-family-icon` in Less. Supply the corresponding font when using a custom glyph.
+- Version 3 draws the control on the native input. Themes that previously positioned `label::before` or `label::after` should use the wrapper properties above. Direct file copies of the Sass or Less source also need the accompanying `styles/controls.css`.
+- The browser target is current Chromium, Firefox and Safari. The controls were tested with Bootstrap CSS 3.3.2, 3.4.1, 4.6.2 and 5.3.9.
 
-input[type="checkbox"].styled:checked label:after,
-input[type="radio"].styled:checked label:after,
-.checkbox label:after {
-    padding-left: 4px;
-    padding-top: 2px;
-    font-size: 9px;
-}
-````
+## Development
 
-How can I support developers?
-------------------------------
-- Star our GitHub repo :star:
-- Create pull requests, submit bugs, suggest new features or documentation updates :wrench:
-- Follow us on [Twitter](https://twitter.com/flatlogic) :feet:
-- Like our page on [Facebook](https://www.facebook.com/flatlogic/) :thumbsup:
+Use Node.js 22 or 24. From a clean checkout, run:
 
-Support
-------------------------------
-For any additional information please go to our [**support forum**](https://flatlogic.com/forum) and raise your questions or feedback provide there. We highly appreciate your participation!
+```sh
+npm ci
+npm run build
+npx playwright install chromium
+npm test
+```
 
-More from Flatlogic
-------------------------------
-- [React Native Starter](https://flatlogic.com/templates/react-native) - 🚀 A powerful react native starter template that bootstraps development of your mobile application 
-- [Sing App Dashboard](https://flatlogic.com/templates/sing-app-html5) - 💥 Free and open-source admin dashboard template built with Bootstrap 4
-- [React Material Admin](https://flatlogic.com/templates/react-material-admin-full) - ⚡ Admin boilerplate made with React 17 and Material-UI 5
+Open `demo/index.html` to try the examples offline. The demo includes its fonts and styles. Its JavaScript handles the accent picker, tabs, clipboard and mixed-selection example. The library itself has no JavaScript or runtime package dependencies.
 
-Credits
-------------
+## License
 
-Based on the [Official Bootstrap Sass port][Bootstrap Sass] and the awesome [Font Awesome][].
-
-
-[Demo]: http://flatlogic.github.io/awesome-bootstrap-checkbox/demo/
-[Bootstrap]: http://getbootstrap.com/
-[Bootstrap 4 version]: https://getbootstrap.com/
-[bump-to-bootstrap4]: https://github.com/flatlogic/awesome-bootstrap-checkbox/tree/bump-to-bootstrap4
-[Bootstrap Sass]: https://github.com/twbs/bootstrap-sass
-[Font Awesome]: https://github.com/FortAwesome/Font-Awesome
-[Glyphicons]: http://getbootstrap.com/components/#glyphicons
-[Sass]: http://sass-lang.com/
-[Less]: http://lesscss.org/
-[README.md]: https://github.com/flatlogic/awesome-bootstrap-checkbox/tree/bump-to-bootstrap4
+[MIT](LICENSE). Originally inspired by Bootstrap and Font Awesome. The demo fonts include their [Open Font Licenses](demo/fonts/).

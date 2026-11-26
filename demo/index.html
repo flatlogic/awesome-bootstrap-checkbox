@@ -1,310 +1,139 @@
-<!DOCTYPE html>
-<html>
-<head lang="en">
-    <meta charset="UTF-8">
-    <title>awesome bootstrap checkbox demo</title>
-    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.min.css"/>
-    <link rel="stylesheet" href="../node_modules/font-awesome/css/font-awesome.min.css"/>
-    <link rel="stylesheet" href="build.css"/>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f8f4">
+  <meta name="description" content="Explore native checkboxes and radio buttons styled with CSS. Try the states, customize an accent and download the stylesheet.">
+  <title>Awesome Bootstrap Checkbox · Component playground</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../awesome-bootstrap-checkbox.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
-<div class="container my-5">
-    <h1 class="text-center">Awesome Bootstrap Checkbox v1.0.0</h1>
-    <p class="lead text-center">Pure CSS way to make inputs look prettier
-        <br>with <a href="https://getbootstrap.com/" target="_blank" rel="nofollow">Bootstrap 5</a> support and <strong><strong>No Javascript!</strong></strong></p>
-    <h2 class="mt-5">Checkboxes</h2>
-    <form role="form">
-        <div class="row">
-            <div class="col-md-4">
-                <fieldset>
-                    <legend>
-                        Basic
-                    </legend>
-                    <p>
-                        Supports bootstrap theme colors: <code>.abc-checkbox-primary</code>, <code>.abc-checkbox-info</code> etc.
-                    </p>
-                    <div class="form-check abc-checkbox">
-                        <input class="form-check-input" id="checkbox1" type="checkbox">
-                        <label class="form-check-label" for="checkbox1">
-                            Default
-                        </label>
-                    </div>
-                    <div class="form-check abc-checkbox abc-checkbox-primary">
-                        <input class="form-check-input" id="checkbox2" type="checkbox" checked>
-                        <label class="form-check-label" for="checkbox2">
-                            Primary
-                        </label>
-                    </div>
-                    <div class="form-check abc-checkbox abc-checkbox-success">
-                        <input class="form-check-input" id="checkbox3" type="checkbox">
-                        <label class="form-check-label" for="checkbox3">
-                            Success
-                        </label>
-                    </div>
-                    <div class="form-check abc-checkbox abc-checkbox-info">
-                        <input class="form-check-input" id="checkbox4" type="checkbox">
-                        <label class="form-check-label" for="checkbox4">
-                            Info
-                        </label>
-                    </div>
-                    <div class="form-check abc-checkbox abc-checkbox-warning">
-                        <input class="form-check-input" id="checkbox5" type="checkbox" checked>
-                        <label class="form-check-label" for="checkbox5">
-                            Warning
-                        </label>
-                    </div>
-                    <div class="form-check abc-checkbox abc-checkbox-danger">
-                        <input class="form-check-input" id="checkbox6" type="checkbox" checked>
-                        <label class="form-check-label" for="checkbox6">
-                            Check me out
-                        </label>
-                    </div>
-                </fieldset>
-            </div>
-            <div class="col-md-4">
-                <fieldset>
-                    <legend>
-                        Circled
-                    </legend>
-                    <p>
-                        <code>.abc-checkbox-circle</code> for roundness.
-                    </p>
-                    <div class="form-check abc-checkbox abc-checkbox-circle">
-                        <input class="form-check-input" id="checkbox7" type="checkbox">
-                        <label class="form-check-label" for="checkbox7">
-                            Simply Rounded
-                        </label>
-                    </div>
-                    <div class="form-check abc-checkbox abc-checkbox-info abc-checkbox-circle">
-                        <input class="form-check-input" id="checkbox8" type="checkbox" checked>
-                        <label class="form-check-label" for="checkbox8">
-                            Me too
-                        </label>
-                    </div>
-                </fieldset>
-            </div>
-            <div class="col-md-4">
-                <fieldset>
-                    <legend>
-                        Disabled
-                    </legend>
-                    <p>
-                        Disabled state also supported.
-                    </p>
-                    <div class="form-check abc-checkbox">
-                        <input class="form-check-input" id="checkbox9" type="checkbox" disabled>
-                        <label class="form-check-label" for="checkbox9">
-                            Can't check this
-                        </label>
-                    </div>
-                    <div class="form-check abc-checkbox abc-checkbox-success">
-                        <input class="form-check-input" id="checkbox10" type="checkbox" disabled checked>
-                        <label class="form-check-label" for="checkbox10">
-                            This too
-                        </label>
-                    </div>
-                    <div class="form-check abc-checkbox abc-checkbox-warning abc-checkbox-circle">
-                        <input class="form-check-input" id="checkbox11" type="checkbox" disabled checked>
-                        <label class="form-check-label" for="checkbox11">
-                            And this
-                        </label>
-                    </div>
-                </fieldset>
-            </div>
+  <a class="skip-link" href="#examples">Skip to examples</a>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>Awesome Bootstrap Checkbox</a>
+      <nav aria-label="Main navigation">
+        <a class="section-link" href="#examples">Examples</a>
+        <a class="section-link" href="#usage">Usage</a>
+        <a class="github-link" href="https://github.com/flatlogic/awesome-bootstrap-checkbox">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="top" class="container">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="intro">
+        <h1 id="page-title">Checkboxes<br><em>&amp; radios.</em></h1>
+        <p>Native form controls, styled with pure CSS. Try the states, pick an accent, and use them in your own forms.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#examples">Explore examples <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="../awesome-bootstrap-checkbox.css" download>Download CSS <span aria-hidden="true">↓</span></a>
         </div>
-        <div class="row mt-3">
-            <div class="col-md-4">
-                <fieldset>
-                    <legend>
-                        Without label text
-                    </legend>
-                    <div class="form-check abc-checkbox">
-                        <input class="form-check-input" type="checkbox" id="singleCheckbox1" value="option1" aria-label="Single checkbox One">
-                        <label class="form-check-label" for="singleCheckbox1"></label>
-                    </div>
-                    <div class="form-check abc-checkbox abc-checkbox-primary">
-                        <input class="form-check-input" type="checkbox" id="singleCheckbox2" value="option2" checked aria-label="Single checkbox Two">
-                        <label class="form-check-label" for="singleCheckbox2"></label>
-                    </div>
-                </fieldset>
-            </div>
-            <div class="col-md-4">
-                <fieldset>
-                    <legend>
-                        Indeterminate state
-                    </legend>
-                    <div class="form-check abc-checkbox abc-checkbox-primary">
-                        <input class="form-check-input" id="indeterminateCheckbox" type="checkbox" onclick="changeState(this)">
-                        <label class="form-check-label" for="indeterminateCheckbox"></label>
-                    </div>
-                </fieldset>
-            </div>
-            <div class="col-md-4">
-                <fieldset>
-                    <legend>
-                        Inline checkboxes
-                    </legend>
-                    <div class="form-check abc-checkbox form-check-inline">
-                        <input class="form-check-input" type="checkbox" id="inlineCheckbox1" value="option1">
-                        <label class="form-check-label" for="inlineCheckbox1"> One </label>
-                    </div>
-                    <div class="form-check abc-checkbox abc-checkbox-success form-check-inline">
-                        <input class="form-check-input" type="checkbox" id="inlineCheckbox2" value="option1" checked>
-                        <label class="form-check-label" for="inlineCheckbox2"> Two </label>
-                    </div>
-                    <div class="form-check abc-checkbox form-check-inline">
-                        <input class="form-check-input" type="checkbox" id="inlineCheckbox3" value="option1">
-                        <label class="form-check-label" for="inlineCheckbox3"> Three </label>
-                    </div>
-                </fieldset>
-            </div>
+      </div>
+      <div class="playground" id="playground" data-accent="blue">
+        <div class="board">
+          <div class="board-caption"><span aria-hidden="true" class="live-dot"></span>Live preview</div>
+          <div class="paper">
+            <form class="paper-face" aria-labelledby="preferences-title">
+              <h2 id="preferences-title">Notifications</h2>
+              <div class="abc-checkbox"><input type="checkbox" id="product-updates" checked><label for="product-updates">Product updates</label></div>
+              <div class="abc-checkbox"><input type="checkbox" id="weekly-digest"><label for="weekly-digest">Weekly digest</label></div>
+            </form>
+          </div>
         </div>
-    </form>
-    <h2 class="mt-5">Radios</h2>
-    <form role="form">
-        <div class="row">
-            <div class="col-md-4">
-                <fieldset>
-                    <legend>
-                        Basic
-                    </legend>
-                    <p>
-                        Supports bootstrap theme colors: <code>.abc-radio-primary</code>, <code>.abc-radio-danger</code> etc.
-                    </p>
-                    <div class="row">
-                        <div class="col-sm-6">
-                            <div class="form-check abc-radio">
-                                <input class="form-check-input" type="radio" name="radio1" id="radio1" value="option1" checked>
-                                <label class="form-check-label" for="radio1">
-                                    Small
-                                </label>
-                            </div>
-                            <div class="form-check abc-radio">
-                                <input class="form-check-input" type="radio" name="radio1" id="radio2" value="option2">
-                                <label class="form-check-label" for="radio2">
-                                    Big
-                                </label>
-                            </div>
-                        </div>
-                        <div class="col-sm-6">
-                            <div class="form-check abc-radio abc-radio-danger">
-                                <input class="form-check-input" type="radio" name="radio2" id="radio3" value="option1">
-                                <label class="form-check-label" for="radio3">
-                                    Next
-                                </label>
-                            </div>
-                            <div class="form-check abc-radio abc-radio-danger">
-                                <input class="form-check-input" type="radio" name="radio2" id="radio4" value="option2" checked>
-                                <label class="form-check-label" for="radio4">
-                                    One
-                                </label>
-                            </div>
-                        </div>
-                    </div>
-                </fieldset>
-            </div>
-            <div class="col-md-4">
-                <fieldset>
-                    <legend>
-                        Disabled
-                    </legend>
-                    <p>
-                        Disabled state also supported.
-                    </p>
-                    <div class="form-check abc-radio abc-radio-danger">
-                        <input class="form-check-input" type="radio" name="radio3" id="radio5" value="option1" disabled>
-                        <label class="form-check-label" for="radio5">
-                            Next
-                        </label>
-                    </div>
-                    <div class="form-check abc-radio">
-                        <input class="form-check-input" type="radio" name="radio3" id="radio6" value="option2" checked disabled>
-                        <label class="form-check-label" for="radio6">
-                            One
-                        </label>
-                    </div>
-                </fieldset>
-            </div>
-            <div class="col-md-4">
-                <fieldset>
-                    <legend>
-                        As Checkboxes
-                    </legend>
-                    <p>
-                        Radios can be made to look like checkboxes.
-                    </p>
-                    <div class="form-check abc-checkbox abc-checkbox">
-                        <input class="form-check-input" type="radio" name="radio4" id="radio7" value="option1" checked>
-                        <label class="form-check-label" for="radio7">
-                            Default
-                        </label>
-                    </div>
-                    <div class="form-check abc-checkbox abc-checkbox-success">
-                        <input class="form-check-input" type="radio" name="radio4" id="radio8" value="option2">
-                        <label class="form-check-label" for="radio8">
-                            Success
-                        </label>
-                    </div>
-                    <div class="form-check abc-checkbox abc-checkbox-danger">
-                        <input class="form-check-input" type="radio" name="radio4" id="radio9" value="option3">
-                        <label class="form-check-label" for="radio9">
-                            Danger
-                        </label>
-                    </div>
-                </fieldset>
-            </div>
+        <fieldset class="palette" hidden>
+          <legend class="sr-only">Preview accent</legend>
+          <span class="palette-title" aria-hidden="true">Accent</span>
+          <span class="swatches">
+            <input id="blue" type="radio" name="accent" value="blue" checked><label for="blue"><span class="sr-only">Cobalt</span></label>
+            <input id="green" type="radio" name="accent" value="green"><label for="green"><span class="sr-only">Forest</span></label>
+            <input id="red" type="radio" name="accent" value="red"><label for="red"><span class="sr-only">Vermilion</span></label>
+            <input id="purple" type="radio" name="accent" value="purple"><label for="purple"><span class="sr-only">Iris</span></label>
+          </span>
+          <output class="accent-value" for="blue green red purple">#274CCB</output>
+        </fieldset>
+      </div>
+    </section>
+    <section class="examples" id="examples" aria-labelledby="examples-title">
+      <div class="section-head">
+        <h2 id="examples-title">Control examples</h2>
+        <div class="switcher" role="tablist" aria-label="Control type" hidden>
+          <button id="tab-check" type="button" role="tab" aria-selected="true" aria-controls="checks"><span class="mini-check" aria-hidden="true"></span>Checkboxes</button>
+          <button id="tab-radio" type="button" role="tab" aria-selected="false" aria-controls="radios" tabindex="-1"><span class="mini-radio" aria-hidden="true"></span>Radio buttons</button>
         </div>
-        <div class="row mt-3">
-            <div class="col-md-4">
-                <fieldset>
-                    <legend>
-                        Without label text
-                    </legend>
-                    <div class="form-check abc-radio">
-                        <input class="form-check-input" type="radio" id="singleRadio1" value="option1" name="radioSingle1" aria-label="Single radio One">
-                        <label class="form-check-label" for="singleRadio1"></label>
-                    </div>
-                    <div class="form-check abc-radio abc-radio-success">
-                        <input class="form-check-input" type="radio" id="singleRadio2" value="option2" name="radioSingle1" checked aria-label="Single radio Two">
-                        <label class="form-check-label" for="singleRadio2"></label>
-                    </div>
-                </fieldset>
-            </div>
-            <div class="col-md-4">
-                <fieldset>
-                    <legend>
-                        Inline radios
-                    </legend>
-                    <div class="form-check abc-radio abc-radio-info form-check-inline">
-                        <input class="form-check-input" type="radio" id="inlineRadio1" value="option1" name="radioInline" checked>
-                        <label class="form-check-label" for="inlineRadio1"> Inline One </label>
-                    </div>
-                    <div class="form-check abc-radio form-check-inline">
-                        <input class="form-check-input" type="radio" id="inlineRadio2" value="option2" name="radioInline">
-                        <label class="form-check-label" for="inlineRadio2"> Inline Two </label>
-                    </div>
-                </fieldset>
-            </div>
+      </div>
+      <div id="checks" class="samples">
+        <h3 class="fallback-heading">Checkboxes</h3>
+        <div class="sample-card">
+          <h3>Basic states</h3><p>Each option can be toggled independently.</p>
+          <div class="sample-controls">
+            <div class="abc-checkbox"><input id="basic-off" type="checkbox"><label for="basic-off">Unchecked</label></div>
+            <div class="abc-checkbox"><input id="basic-on" type="checkbox" checked><label for="basic-on">Checked</label></div>
+            <div class="abc-checkbox"><input id="basic-disabled" type="checkbox" disabled checked><label for="basic-disabled">Disabled</label></div>
+          </div>
         </div>
-    </form>
-
-    <form role="form">
-        <div class="row mt-3">
-            <div class="col-12">
-                <fieldset>
-                    <p class="text-center">
-                        Made by <a href="https://flatlogic.com/" target="_blank" rel="nofollow">Flatlogic</a>
-                    </p>
-                </fieldset>
+        <div class="sample-card">
+          <h3>Mixed selection</h3><p>A parent can reflect a partial selection.</p>
+          <div class="sample-controls">
+            <div class="abc-checkbox" id="select-all-row" hidden><input id="all-files" type="checkbox"><label for="all-files">All files</label></div>
+            <div class="child-options">
+              <div class="abc-checkbox"><input class="file-choice" id="documents" type="checkbox" checked><label for="documents">Documents</label></div>
+              <div class="abc-checkbox"><input class="file-choice" id="images" type="checkbox"><label for="images">Images</label></div>
             </div>
+          </div>
         </div>
-    </form>
-</div>
-<script type="text/javascript">
-  function changeState(el) {
-    if (el.readOnly) el.checked=el.readOnly=false;
-    else if (!el.checked) el.readOnly=el.indeterminate=true;
-  }
-</script>
+        <div class="sample-card">
+          <h3>Shape &amp; color</h3><p>Combine rounded controls and color variants.</p>
+          <div class="sample-controls">
+            <div class="abc-checkbox abc-checkbox-success"><input id="success" type="checkbox" checked><label for="success">Success</label></div>
+            <div class="abc-checkbox abc-checkbox-circle abc-checkbox-primary"><input id="round" type="checkbox" checked><label for="round">Circle</label></div>
+            <div class="abc-checkbox abc-checkbox-danger"><input id="danger" type="checkbox" checked><label for="danger">Danger</label></div>
+          </div>
+        </div>
+      </div>
+      <div id="radios" class="samples">
+        <h3 class="fallback-heading">Radio buttons</h3>
+        <fieldset class="sample-card"><legend class="sr-only">Delivery</legend><h3 aria-hidden="true">Delivery</h3><p>One choice in a named group.</p>
+          <div class="sample-controls">
+            <div class="abc-radio"><input id="standard" name="delivery" type="radio" checked><label for="standard">Standard</label></div>
+            <div class="abc-radio"><input id="express" name="delivery" type="radio"><label for="express">Express</label></div>
+            <div class="abc-radio"><input id="pickup" name="delivery" type="radio" disabled><label for="pickup">Pickup unavailable</label></div>
+          </div>
+        </fieldset>
+        <fieldset class="sample-card"><legend class="sr-only">Priority</legend><h3 aria-hidden="true">Priority</h3><p>Named variants keep related choices together.</p>
+          <div class="sample-controls">
+            <div class="abc-radio abc-radio-success"><input id="low" type="radio" name="priority"><label for="low">Low</label></div>
+            <div class="abc-radio abc-radio-warning"><input id="normal" type="radio" name="priority" checked><label for="normal">Normal</label></div>
+            <div class="abc-radio abc-radio-danger"><input id="high" type="radio" name="priority"><label for="high">High</label></div>
+          </div>
+        </fieldset>
+        <fieldset class="sample-card"><legend class="sr-only">Size</legend><h3 aria-hidden="true">Inline options</h3><p>Place short labels side by side.</p>
+          <div class="inline-controls">
+            <div class="abc-radio abc-radio-inline"><input id="small" type="radio" name="size"><label for="small">S</label></div>
+            <div class="abc-radio abc-radio-inline"><input id="medium" type="radio" name="size" checked><label for="medium">M</label></div>
+            <div class="abc-radio abc-radio-inline"><input id="large" type="radio" name="size"><label for="large">L</label></div>
+          </div>
+        </fieldset>
+      </div>
+    </section>
+    <section class="usage" id="usage" aria-labelledby="usage-title">
+      <div class="usage-text"><h2 id="usage-title">Use it in your form</h2>
+        <p>Load the stylesheet after Bootstrap, or use it on its own. Place a label directly after its input and match the label’s <code>for</code> to the input’s <code>id</code>.</p>
+        <a class="text-link" href="https://github.com/flatlogic/awesome-bootstrap-checkbox#readme">Read the setup guide <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="snippet">
+        <div class="snippet-header"><span>HTML</span><button type="button" id="copy" hidden>Copy markup</button></div>
+        <pre tabindex="0" aria-label="Checkbox markup"><code id="markup">&lt;<b>div</b> class=<i>"abc-checkbox"</i>&gt;
+  &lt;<b>input</b> type=<i>"checkbox"</i> id=<i>"updates"</i> checked&gt;
+  &lt;<b>label</b> for=<i>"updates"</i>&gt;Product updates&lt;/<b>label</b>&gt;
+&lt;/<b>div</b>&gt;</code></pre>
+        <span class="sr-only" role="status" id="copy-status"></span>
+      </div>
+    </section>
+  </main>
+  <footer class="container footer"><a href="https://flatlogic.com/">Flatlogic <span aria-hidden="true">↗</span></a><a href="https://github.com/flatlogic/awesome-bootstrap-checkbox/blob/master/LICENSE">MIT License</a></footer>
 </body>
 </html>

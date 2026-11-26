@@ -1,10 +1,13 @@
 {
   "name": "awesome-bootstrap-checkbox",
-  "version": "0.3.7",
-  "description": "Font Awesome Bootstrap Checkboxes & Radios. Pure css way to make inputs look prettier.",
+  "version": "3.0.0",
+  "description": "Accessible CSS checkboxes and radios for Bootstrap and standalone forms.",
   "main": "awesome-bootstrap-checkbox.css",
+  "style": "awesome-bootstrap-checkbox.css",
+  "sass": "awesome-bootstrap-checkbox.scss",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "sass --no-source-map --no-error-css awesome-bootstrap-checkbox.scss:awesome-bootstrap-checkbox.css demo/style.scss:demo/style.css",
+    "test": "node --test tests/controls.test.mjs"
   },
   "repository": {
     "type": "git",
@@ -12,21 +15,33 @@
   },
   "keywords": [
     "bootstrap",
-    "font-awesome",
+    "checkbox",
+    "radio",
+    "forms",
+    "accessibility",
+    "css",
     "scss",
     "less"
   ],
-  "author": "contact@flatlogic.com (http://flatlogic.com)",
+  "author": "Flatlogic <contact@flatlogic.com> (https://flatlogic.com)",
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/flatlogic/awesome-bootstrap-checkbox/issues"
   },
-  "homepage": "https://github.com/flatlogic/awesome-bootstrap-checkbox",
+  "homepage": "https://flatlogic.github.io/awesome-bootstrap-checkbox/",
   "files": [
-    "demo",
     "awesome-bootstrap-checkbox.css",
     "awesome-bootstrap-checkbox.scss",
     "awesome-bootstrap-checkbox.less",
-    "bower.json"
-  ]
+    "styles/controls.css",
+    "demo",
+    "bower.json",
+    "changelog.md"
+  ],
+  "devDependencies": {
+    "bootstrap": "5.3.9",
+    "less": "4.9.1",
+    "playwright": "1.65.1",
+    "sass": "1.108.2"
+  }
 }
