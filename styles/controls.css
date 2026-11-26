@@ -1,0 +1,194 @@
+/* Awesome Bootstrap Checkbox | MIT License */
+:is(.abc-checkbox, .checkbox, .abc-radio, .radio) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--abc-gap, 0.5em);
+  align-items: start;
+  padding-inline-start: 0;
+}
+
+:is(.abc-checkbox, .checkbox, .abc-radio, .radio):is(.form-check-inline, .checkbox-inline, .radio-inline, .abc-checkbox-inline, .abc-radio-inline) {
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  vertical-align: middle;
+  margin-block: 0;
+  margin-inline-end: 1em;
+}
+
+:is(.abc-checkbox, .checkbox, .abc-radio, .radio) > label {
+  margin: 0;
+  padding: 0;
+  min-block-size: 24px;
+  font-weight: inherit;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+:is(.abc-checkbox, .checkbox, .abc-radio, .radio) > label:only-child,
+:is(.abc-checkbox, .checkbox, .abc-radio, .radio) > :is(.invalid-feedback, .valid-feedback, .help-block) {
+  grid-column: 1 / -1;
+}
+
+:is(.abc-checkbox, .checkbox, .abc-radio, .radio) :is(input[type="checkbox"], input[type="radio"]) {
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+  display: inline-grid;
+  place-content: center;
+  position: static;
+  float: none;
+  margin: 0;
+  margin-block-start: max(0px, calc((1.5em - var(--abc-size, 1.125em)) / 2));
+  padding: 0;
+  inline-size: var(--abc-size, 1.125em);
+  block-size: var(--abc-size, 1.125em);
+  font: inherit;
+  vertical-align: top;
+  border: var(--abc-border-width, 1.5px) solid var(--abc-border, #697581);
+  border-radius: var(--abc-radius, 0.25em);
+  background: var(--abc-surface, var(--bs-body-bg, Canvas));
+  color: var(--abc-mark, #fff);
+  box-shadow: none;
+  opacity: 1;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+/* Bootstrap 3 also permits an input nested directly inside its label. */
+:is(.abc-checkbox, .checkbox, .abc-radio, .radio) > label > :is(input[type="checkbox"], input[type="radio"]) {
+  margin-inline-end: var(--abc-gap, 0.5em);
+}
+
+:is(.abc-checkbox, .checkbox, .abc-radio, .radio) input:is(:only-child, :has(+ label:empty)) {
+  min-inline-size: 24px;
+  min-block-size: 24px;
+}
+
+:is(.abc-checkbox, .checkbox, .abc-radio, .radio) input:focus-visible {
+  outline: 2px solid var(--abc-focus, #2563eb);
+  outline-offset: 3px;
+}
+
+:is(.abc-checkbox, .checkbox, .abc-radio, .radio) input:checked {
+  background-color: var(--abc-checked-accent, var(--abc-accent, var(--abc-control-accent, var(--abc-primary, #2459ae))));
+  border-color: var(--abc-checked-accent, var(--abc-accent, var(--abc-control-accent, var(--abc-primary, #2459ae))));
+}
+
+/* Earlier Bootstrap 5 releases paint an SVG background directly on checked inputs. */
+:is(.abc-checkbox, .checkbox, .abc-radio, .radio) input:is([type="checkbox"], [type="radio"]):checked,
+:is(.abc-checkbox, .checkbox) input[type="checkbox"]:indeterminate {
+  background-image: none;
+}
+
+/* A radio in a checkbox wrapper keeps radio behavior and a square checkmark. */
+:is(.abc-checkbox, .checkbox) input:checked::before {
+  content: "";
+  grid-area: 1 / 1;
+  box-sizing: border-box;
+  inline-size: 0.34em;
+  block-size: 0.6em;
+  border: solid currentColor;
+  border-width: 0 0.13em 0.13em 0;
+  transform: translateY(-0.04em) rotate(45deg);
+  opacity: var(--abc-drawn-check, 1);
+}
+
+:is(.abc-checkbox, .checkbox) input:checked:not(:indeterminate)::after {
+  content: var(--abc-check-icon, none);
+  grid-area: 1 / 1;
+  font: 0.75em/1 var(--abc-icon-font, inherit);
+}
+
+:is(.abc-checkbox, .checkbox) input[type="checkbox"]:indeterminate {
+  background-color: var(--abc-mixed-accent, var(--abc-accent, var(--abc-control-accent, var(--abc-primary, #2459ae))));
+  border-color: var(--abc-mixed-accent, var(--abc-accent, var(--abc-control-accent, var(--abc-primary, #2459ae))));
+}
+
+:is(.abc-checkbox, .checkbox) input[type="checkbox"]:indeterminate::before {
+  content: "";
+  grid-area: 1 / 1;
+  inline-size: 0.62em;
+  block-size: 0.13em;
+  border: 0;
+  border-radius: 1em;
+  background-color: currentColor;
+  transform: none;
+  opacity: 1;
+}
+
+:is(.abc-radio, .radio) input[type="radio"],
+:is(.abc-checkbox-circle, .checkbox-circle) input:is([type="checkbox"], [type="radio"]) {
+  border-radius: 50%;
+}
+
+:is(.abc-radio, .radio) input[type="radio"]:checked::before {
+  content: "";
+  inline-size: 0.42em;
+  block-size: 0.42em;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+:is(.abc-checkbox-primary, .checkbox-primary, .abc-radio-primary, .radio-primary) {
+  --abc-accent: var(--abc-primary, #2459ae);
+}
+
+:is(.abc-checkbox-success, .checkbox-success, .abc-radio-success, .radio-success) {
+  --abc-accent: var(--abc-success, #137553);
+}
+
+:is(.abc-checkbox-info, .checkbox-info, .abc-radio-info, .radio-info) {
+  --abc-accent: var(--abc-info, #086c83);
+}
+
+:is(.abc-checkbox-warning, .checkbox-warning, .abc-radio-warning, .radio-warning) {
+  --abc-accent: var(--abc-warning, #98600c);
+}
+
+:is(.abc-checkbox-danger, .checkbox-danger, .abc-radio-danger, .radio-danger) {
+  --abc-accent: var(--abc-danger, #b12e43);
+}
+
+:is(.abc-checkbox, .checkbox, .abc-radio, .radio) input:is([type="checkbox"], [type="radio"]):disabled {
+  border-color: var(--abc-disabled-border, #9ba4ae);
+  background-color: var(--abc-disabled-bg, #e2e6eb);
+  color: var(--abc-disabled-mark, #59636e);
+  cursor: not-allowed;
+}
+
+:is(.abc-checkbox, .checkbox, .abc-radio, .radio) input:disabled + label,
+:is(.abc-checkbox, .checkbox, .abc-radio, .radio) label:has(> input:disabled) {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+:is(.abc-checkbox, .checkbox, .abc-radio, .radio) input.is-valid,
+.was-validated :is(.abc-checkbox, .checkbox, .abc-radio, .radio) input:valid {
+  border-color: var(--abc-valid, var(--abc-success, #137553));
+}
+
+:is(.abc-checkbox, .checkbox, .abc-radio, .radio) input.is-invalid,
+.was-validated :is(.abc-checkbox, .checkbox, .abc-radio, .radio) input:invalid {
+  border-color: var(--abc-invalid, var(--abc-danger, #b12e43));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.abc-checkbox, .checkbox, .abc-radio, .radio) :is(input[type="checkbox"], input[type="radio"]) {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  :is(.abc-checkbox, .checkbox, .abc-radio, .radio) :is(input[type="checkbox"], input[type="radio"]) {
+    -webkit-appearance: auto;
+    appearance: auto;
+    forced-color-adjust: auto;
+    background: revert;
+    border: revert;
+  }
+
+  :is(.abc-checkbox, .checkbox, .abc-radio, .radio) input:is([type="checkbox"], [type="radio"])::before,
+  :is(.abc-checkbox, .checkbox, .abc-radio, .radio) input:is([type="checkbox"], [type="radio"])::after {
+    content: none;
+  }
+}

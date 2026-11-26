@@ -1,326 +1,192 @@
-.checkbox {
-  padding-left: 20px;
+/* Awesome Bootstrap Checkbox | MIT License */
+:is(.abc-checkbox, .checkbox, .abc-radio, .radio) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--abc-gap, 0.5em);
+  align-items: start;
+  padding-inline-start: 0;
 }
-.checkbox label {
-  display: inline-block;
+
+:is(.abc-checkbox, .checkbox, .abc-radio, .radio):is(.form-check-inline, .checkbox-inline, .radio-inline, .abc-checkbox-inline, .abc-radio-inline) {
+  display: inline-grid;
+  grid-template-columns: auto auto;
   vertical-align: middle;
-  position: relative;
-  padding-left: 5px;
+  margin-block: 0;
+  margin-inline-end: 1em;
 }
-.checkbox label::before {
-  content: "";
-  display: inline-block;
-  position: absolute;
-  width: 17px;
-  height: 17px;
-  left: 0;
-  margin-left: -20px;
-  border: 1px solid #cccccc;
-  border-radius: 3px;
-  background-color: #fff;
-  -webkit-transition: border 0.15s ease-in-out, color 0.15s ease-in-out;
-  -o-transition: border 0.15s ease-in-out, color 0.15s ease-in-out;
-  transition: border 0.15s ease-in-out, color 0.15s ease-in-out;
-}
-.checkbox label::after {
-  display: inline-block;
-  position: absolute;
-  width: 16px;
-  height: 16px;
-  left: 0;
-  top: 0;
-  margin-left: -20px;
-  padding-left: 3px;
-  padding-top: 1px;
-  font-size: 11px;
-  color: #555555;
-}
-.checkbox input[type="checkbox"],
-.checkbox input[type="radio"] {
-  opacity: 0;
-  z-index: 1;
+
+:is(.abc-checkbox, .checkbox, .abc-radio, .radio) > label {
+  margin: 0;
+  padding: 0;
+  min-block-size: 24px;
+  font-weight: inherit;
+  line-height: 1.5;
   cursor: pointer;
 }
-.checkbox input[type="checkbox"]:focus + label::before,
-.checkbox input[type="radio"]:focus + label::before {
-  outline: thin dotted;
-  outline: 5px auto -webkit-focus-ring-color;
-  outline-offset: -2px;
-}
-.checkbox input[type="checkbox"]:checked + label::after,
-.checkbox input[type="radio"]:checked + label::after {
-  font-family: "FontAwesome";
-  content: "\f00c";
-}
-.checkbox input[type="checkbox"]:indeterminate + label::after,
-.checkbox input[type="radio"]:indeterminate + label::after {
-  display: block;
-  content: "";
-  width: 10px;
-  height: 3px;
-  background-color: #555555;
-  border-radius: 2px;
-  margin-left: -16.5px;
-  margin-top: 7px;
-}
-.checkbox input[type="checkbox"]:disabled,
-.checkbox input[type="radio"]:disabled {
-  cursor: not-allowed;
-}
-.checkbox input[type="checkbox"]:disabled + label,
-.checkbox input[type="radio"]:disabled + label {
-  opacity: 0.65;
-}
-.checkbox input[type="checkbox"]:disabled + label::before,
-.checkbox input[type="radio"]:disabled + label::before {
-  background-color: #eeeeee;
-  cursor: not-allowed;
-}
-.checkbox.checkbox-circle label::before {
-  border-radius: 50%;
-}
-.checkbox.checkbox-inline {
-  margin-top: 0;
+
+:is(.abc-checkbox, .checkbox, .abc-radio, .radio) > label:only-child,
+:is(.abc-checkbox, .checkbox, .abc-radio, .radio) > :is(.invalid-feedback, .valid-feedback, .help-block) {
+  grid-column: 1/-1;
 }
 
-.checkbox-primary input[type="checkbox"]:checked + label::before,
-.checkbox-primary input[type="radio"]:checked + label::before {
-  background-color: #337ab7;
-  border-color: #337ab7;
-}
-.checkbox-primary input[type="checkbox"]:checked + label::after,
-.checkbox-primary input[type="radio"]:checked + label::after {
-  color: #fff;
-}
-
-.checkbox-danger input[type="checkbox"]:checked + label::before,
-.checkbox-danger input[type="radio"]:checked + label::before {
-  background-color: #d9534f;
-  border-color: #d9534f;
-}
-.checkbox-danger input[type="checkbox"]:checked + label::after,
-.checkbox-danger input[type="radio"]:checked + label::after {
-  color: #fff;
-}
-
-.checkbox-info input[type="checkbox"]:checked + label::before,
-.checkbox-info input[type="radio"]:checked + label::before {
-  background-color: #5bc0de;
-  border-color: #5bc0de;
-}
-.checkbox-info input[type="checkbox"]:checked + label::after,
-.checkbox-info input[type="radio"]:checked + label::after {
-  color: #fff;
-}
-
-.checkbox-warning input[type="checkbox"]:checked + label::before,
-.checkbox-warning input[type="radio"]:checked + label::before {
-  background-color: #f0ad4e;
-  border-color: #f0ad4e;
-}
-.checkbox-warning input[type="checkbox"]:checked + label::after,
-.checkbox-warning input[type="radio"]:checked + label::after {
-  color: #fff;
-}
-
-.checkbox-success input[type="checkbox"]:checked + label::before,
-.checkbox-success input[type="radio"]:checked + label::before {
-  background-color: #5cb85c;
-  border-color: #5cb85c;
-}
-.checkbox-success input[type="checkbox"]:checked + label::after,
-.checkbox-success input[type="radio"]:checked + label::after {
-  color: #fff;
-}
-
-.checkbox-primary input[type="checkbox"]:indeterminate + label::before,
-.checkbox-primary input[type="radio"]:indeterminate + label::before {
-  background-color: #337ab7;
-  border-color: #337ab7;
-}
-
-.checkbox-primary input[type="checkbox"]:indeterminate + label::after,
-.checkbox-primary input[type="radio"]:indeterminate + label::after {
-  background-color: #fff;
-}
-
-.checkbox-danger input[type="checkbox"]:indeterminate + label::before,
-.checkbox-danger input[type="radio"]:indeterminate + label::before {
-  background-color: #d9534f;
-  border-color: #d9534f;
-}
-
-.checkbox-danger input[type="checkbox"]:indeterminate + label::after,
-.checkbox-danger input[type="radio"]:indeterminate + label::after {
-  background-color: #fff;
-}
-
-.checkbox-info input[type="checkbox"]:indeterminate + label::before,
-.checkbox-info input[type="radio"]:indeterminate + label::before {
-  background-color: #5bc0de;
-  border-color: #5bc0de;
-}
-
-.checkbox-info input[type="checkbox"]:indeterminate + label::after,
-.checkbox-info input[type="radio"]:indeterminate + label::after {
-  background-color: #fff;
-}
-
-.checkbox-warning input[type="checkbox"]:indeterminate + label::before,
-.checkbox-warning input[type="radio"]:indeterminate + label::before {
-  background-color: #f0ad4e;
-  border-color: #f0ad4e;
-}
-
-.checkbox-warning input[type="checkbox"]:indeterminate + label::after,
-.checkbox-warning input[type="radio"]:indeterminate + label::after {
-  background-color: #fff;
-}
-
-.checkbox-success input[type="checkbox"]:indeterminate + label::before,
-.checkbox-success input[type="radio"]:indeterminate + label::before {
-  background-color: #5cb85c;
-  border-color: #5cb85c;
-}
-
-.checkbox-success input[type="checkbox"]:indeterminate + label::after,
-.checkbox-success input[type="radio"]:indeterminate + label::after {
-  background-color: #fff;
-}
-
-.radio {
-  padding-left: 20px;
-}
-.radio label {
-  display: inline-block;
-  vertical-align: middle;
-  position: relative;
-  padding-left: 5px;
-}
-.radio label::before {
-  content: "";
-  display: inline-block;
-  position: absolute;
-  width: 17px;
-  height: 17px;
-  left: 0;
-  margin-left: -20px;
-  border: 1px solid #cccccc;
-  border-radius: 50%;
-  background-color: #fff;
-  -webkit-transition: border 0.15s ease-in-out;
-  -o-transition: border 0.15s ease-in-out;
-  transition: border 0.15s ease-in-out;
-}
-.radio label::after {
-  display: inline-block;
-  position: absolute;
-  content: " ";
-  width: 11px;
-  height: 11px;
-  left: 3px;
-  top: 3px;
-  margin-left: -20px;
-  border-radius: 50%;
-  background-color: #555555;
-  -webkit-transform: scale(0, 0);
-  -ms-transform: scale(0, 0);
-  -o-transform: scale(0, 0);
-  transform: scale(0, 0);
-  -webkit-transition: -webkit-transform 0.1s cubic-bezier(0.8, -0.33, 0.2, 1.33);
-  -moz-transition: -moz-transform 0.1s cubic-bezier(0.8, -0.33, 0.2, 1.33);
-  -o-transition: -o-transform 0.1s cubic-bezier(0.8, -0.33, 0.2, 1.33);
-  transition: transform 0.1s cubic-bezier(0.8, -0.33, 0.2, 1.33);
-}
-.radio input[type="radio"] {
-  opacity: 0;
-  z-index: 1;
+:is(.abc-checkbox, .checkbox, .abc-radio, .radio) :is(input[type=checkbox], input[type=radio]) {
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+  display: inline-grid;
+  place-content: center;
+  position: static;
+  float: none;
+  margin: 0;
+  margin-block-start: max(0px, (1.5em - var(--abc-size, 1.125em)) / 2);
+  padding: 0;
+  inline-size: var(--abc-size, 1.125em);
+  block-size: var(--abc-size, 1.125em);
+  font: inherit;
+  vertical-align: top;
+  border: var(--abc-border-width, 1.5px) solid var(--abc-border, #697581);
+  border-radius: var(--abc-radius, 0.25em);
+  background: var(--abc-surface, var(--bs-body-bg, Canvas));
+  color: var(--abc-mark, #fff);
+  box-shadow: none;
+  opacity: 1;
   cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
 }
-.radio input[type="radio"]:focus + label::before {
-  outline: thin dotted;
-  outline: 5px auto -webkit-focus-ring-color;
-  outline-offset: -2px;
+
+/* Bootstrap 3 also permits an input nested directly inside its label. */
+:is(.abc-checkbox, .checkbox, .abc-radio, .radio) > label > :is(input[type=checkbox], input[type=radio]) {
+  margin-inline-end: var(--abc-gap, 0.5em);
 }
-.radio input[type="radio"]:checked + label::after {
-  -webkit-transform: scale(1, 1);
-  -ms-transform: scale(1, 1);
-  -o-transform: scale(1, 1);
-  transform: scale(1, 1);
+
+:is(.abc-checkbox, .checkbox, .abc-radio, .radio) input:is(:only-child, :has(+ label:empty)) {
+  min-inline-size: 24px;
+  min-block-size: 24px;
 }
-.radio input[type="radio"]:disabled {
+
+:is(.abc-checkbox, .checkbox, .abc-radio, .radio) input:focus-visible {
+  outline: 2px solid var(--abc-focus, #2563eb);
+  outline-offset: 3px;
+}
+
+:is(.abc-checkbox, .checkbox, .abc-radio, .radio) input:checked {
+  background-color: var(--abc-checked-accent, var(--abc-accent, var(--abc-control-accent, var(--abc-primary, #2459ae))));
+  border-color: var(--abc-checked-accent, var(--abc-accent, var(--abc-control-accent, var(--abc-primary, #2459ae))));
+}
+
+/* Earlier Bootstrap 5 releases paint an SVG background directly on checked inputs. */
+:is(.abc-checkbox, .checkbox, .abc-radio, .radio) input:is([type=checkbox], [type=radio]):checked,
+:is(.abc-checkbox, .checkbox) input[type=checkbox]:indeterminate {
+  background-image: none;
+}
+
+/* A radio in a checkbox wrapper keeps radio behavior and a square checkmark. */
+:is(.abc-checkbox, .checkbox) input:checked::before {
+  content: "";
+  grid-area: 1/1;
+  box-sizing: border-box;
+  inline-size: 0.34em;
+  block-size: 0.6em;
+  border: solid currentColor;
+  border-width: 0 0.13em 0.13em 0;
+  transform: translateY(-0.04em) rotate(45deg);
+  opacity: var(--abc-drawn-check, 1);
+}
+
+:is(.abc-checkbox, .checkbox) input:checked:not(:indeterminate)::after {
+  content: var(--abc-check-icon, none);
+  grid-area: 1/1;
+  font: 0.75em/1 var(--abc-icon-font, inherit);
+}
+
+:is(.abc-checkbox, .checkbox) input[type=checkbox]:indeterminate {
+  background-color: var(--abc-mixed-accent, var(--abc-accent, var(--abc-control-accent, var(--abc-primary, #2459ae))));
+  border-color: var(--abc-mixed-accent, var(--abc-accent, var(--abc-control-accent, var(--abc-primary, #2459ae))));
+}
+
+:is(.abc-checkbox, .checkbox) input[type=checkbox]:indeterminate::before {
+  content: "";
+  grid-area: 1/1;
+  inline-size: 0.62em;
+  block-size: 0.13em;
+  border: 0;
+  border-radius: 1em;
+  background-color: currentColor;
+  transform: none;
+  opacity: 1;
+}
+
+:is(.abc-radio, .radio) input[type=radio],
+:is(.abc-checkbox-circle, .checkbox-circle) input:is([type=checkbox], [type=radio]) {
+  border-radius: 50%;
+}
+
+:is(.abc-radio, .radio) input[type=radio]:checked::before {
+  content: "";
+  inline-size: 0.42em;
+  block-size: 0.42em;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+:is(.abc-checkbox-primary, .checkbox-primary, .abc-radio-primary, .radio-primary) {
+  --abc-accent: var(--abc-primary, #2459ae);
+}
+
+:is(.abc-checkbox-success, .checkbox-success, .abc-radio-success, .radio-success) {
+  --abc-accent: var(--abc-success, #137553);
+}
+
+:is(.abc-checkbox-info, .checkbox-info, .abc-radio-info, .radio-info) {
+  --abc-accent: var(--abc-info, #086c83);
+}
+
+:is(.abc-checkbox-warning, .checkbox-warning, .abc-radio-warning, .radio-warning) {
+  --abc-accent: var(--abc-warning, #98600c);
+}
+
+:is(.abc-checkbox-danger, .checkbox-danger, .abc-radio-danger, .radio-danger) {
+  --abc-accent: var(--abc-danger, #b12e43);
+}
+
+:is(.abc-checkbox, .checkbox, .abc-radio, .radio) input:is([type=checkbox], [type=radio]):disabled {
+  border-color: var(--abc-disabled-border, #9ba4ae);
+  background-color: var(--abc-disabled-bg, #e2e6eb);
+  color: var(--abc-disabled-mark, #59636e);
   cursor: not-allowed;
 }
-.radio input[type="radio"]:disabled + label {
+
+:is(.abc-checkbox, .checkbox, .abc-radio, .radio) input:disabled + label,
+:is(.abc-checkbox, .checkbox, .abc-radio, .radio) label:has(> input:disabled) {
   opacity: 0.65;
-}
-.radio input[type="radio"]:disabled + label::before {
   cursor: not-allowed;
 }
-.radio.radio-inline {
-  margin-top: 0;
+
+:is(.abc-checkbox, .checkbox, .abc-radio, .radio) input.is-valid,
+.was-validated :is(.abc-checkbox, .checkbox, .abc-radio, .radio) input:valid {
+  border-color: var(--abc-valid, var(--abc-success, #137553));
 }
 
-.radio-primary input[type="radio"] + label::after {
-  background-color: #337ab7;
-}
-.radio-primary input[type="radio"]:checked + label::before {
-  border-color: #337ab7;
-}
-.radio-primary input[type="radio"]:checked + label::after {
-  background-color: #337ab7;
+:is(.abc-checkbox, .checkbox, .abc-radio, .radio) input.is-invalid,
+.was-validated :is(.abc-checkbox, .checkbox, .abc-radio, .radio) input:invalid {
+  border-color: var(--abc-invalid, var(--abc-danger, #b12e43));
 }
 
-.radio-danger input[type="radio"] + label::after {
-  background-color: #d9534f;
+@media (prefers-reduced-motion: reduce) {
+  :is(.abc-checkbox, .checkbox, .abc-radio, .radio) :is(input[type=checkbox], input[type=radio]) {
+    transition: none;
+  }
 }
-.radio-danger input[type="radio"]:checked + label::before {
-  border-color: #d9534f;
-}
-.radio-danger input[type="radio"]:checked + label::after {
-  background-color: #d9534f;
-}
-
-.radio-info input[type="radio"] + label::after {
-  background-color: #5bc0de;
-}
-.radio-info input[type="radio"]:checked + label::before {
-  border-color: #5bc0de;
-}
-.radio-info input[type="radio"]:checked + label::after {
-  background-color: #5bc0de;
-}
-
-.radio-warning input[type="radio"] + label::after {
-  background-color: #f0ad4e;
-}
-.radio-warning input[type="radio"]:checked + label::before {
-  border-color: #f0ad4e;
-}
-.radio-warning input[type="radio"]:checked + label::after {
-  background-color: #f0ad4e;
-}
-
-.radio-success input[type="radio"] + label::after {
-  background-color: #5cb85c;
-}
-.radio-success input[type="radio"]:checked + label::before {
-  border-color: #5cb85c;
-}
-.radio-success input[type="radio"]:checked + label::after {
-  background-color: #5cb85c;
-}
-
-input[type="checkbox"].styled:checked + label:after,
-input[type="radio"].styled:checked + label:after {
-  font-family: 'FontAwesome';
-  content: "\f00c";
-}
-input[type="checkbox"] .styled:checked + label::before,
-input[type="radio"] .styled:checked + label::before {
-  color: #fff;
-}
-input[type="checkbox"] .styled:checked + label::after,
-input[type="radio"] .styled:checked + label::after {
-  color: #fff;
+@media (forced-colors: active) {
+  :is(.abc-checkbox, .checkbox, .abc-radio, .radio) :is(input[type=checkbox], input[type=radio]) {
+    -webkit-appearance: auto;
+    appearance: auto;
+    forced-color-adjust: auto;
+    background: revert;
+    border: revert;
+  }
+  :is(.abc-checkbox, .checkbox, .abc-radio, .radio) input:is([type=checkbox], [type=radio])::before,
+  :is(.abc-checkbox, .checkbox, .abc-radio, .radio) input:is([type=checkbox], [type=radio])::after {
+    content: none;
+  }
 }
